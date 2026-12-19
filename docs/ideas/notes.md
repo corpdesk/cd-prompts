@@ -450,3 +450,146 @@ Automatic Build Repair
 
 AI Assistance (only if needed)
 ```
+
+/////////////////////////////
+
+29th Jul 2026
+
+- start work on Solution
+    - Knowledge does not come immediately after Diagnosis. It comes after a Solution has been attempted and validated.
+
+- solution should not be confused with implementation of the solution (code)
+
+///////////////////////////
+
+1st Aug 2026:
+
+Immediate implementation order
+
+At this stage, I would proceed in the following sequence:
+
+Define IEngineeringIssue and its supporting enums.
+Define IEngineeringSolution as a reusable engineering asset.
+Implement IssueRecognitionService with deterministic mappings from diagnoses to standardized issues.
+Implement SolutionRecognitionService with deterministic mappings from issues to known solutions.
+Implement BuildSolutionService as an orchestrator that produces IBuildSolutionResolution.
+Introduce the Knowledge layer, where validated issues and solutions are persisted and evolve over time.
+
+Revised Plan:
+Define IEngineeringIssue (completed).
+Define IEngineeringSolution (completed).
+Implement IssueCatalogService (initially using deterministic in-memory mappings).
+Implement SolutionCatalogService (initially using deterministic in-memory mappings).
+Implement BuildSolutionService as a pure orchestrator that:
+Resolves each diagnosis to an issue.
+Resolves the issue to one or more solutions.
+Produces an IBuildSolutionResolution.
+Introduce the Knowledge layer, where validated issues and solutions are persisted, versioned, and enriched over time.
+
+////////////////////////
+
+16th Sep 2026:
+
+- Documentation for the login at cd-api
+- Documentation for cd-shell
+- How cd-api is integrated iwth the cd-shell
+- Make login call to go through cd-rpc
+- Documentation for cd-shell-> cd-rpc->cd-api
+- Documentation for cd-shell-> cd-sio
+- Auto building and registration of cd-module
+- Deploying a cd-module
+- Testing Engine
+- Develop cd-ai gui
+  - menu
+  - user profile
+  - login
+  - logout
+  - home page
+- Iterator
+- Use cd-ai gui to test simple module creation.
+
+17th Sep 2026:
+In order to understand the login process, you must first understand the roles of the following modules are, how they get created and how they work:
+- cd-obj
+- company
+- consumer
+- consumer-resources
+- user
+- groups
+- model
+- menu
+
+24th Sep 2026:
+cd-shell-soc is a project adopting the tempate 'social' to be managed under node.js, vite, TypeScript environment.
+cd-shell-soz is also the same but from a template called 'soziety'.
+Both have same concept as a template for building social media application.
+cd-shell-soc was modified so it can be developed as an SPA dyanamically.
+We need to do the same for cd-shell-soz
+
+30th Sept 2026:
+Shirixa Features:
+- Register
+  - on email success, notify 
+  - on email failure, notify
+- Activate
+  - valid key
+  - invalid key
+- Login
+- Change/update password
+  - input (oldPassword, newPassword, confirmPassword)
+  - sessionIsValid()
+  - user exist by id
+  - user is enabled
+  - updatePassword
+- Forgot password
+  - input(email)
+  - recovery: {key:"", newPswd: "",}
+  - 
+- purge user
+- PWA native features
+  - KYC integration
+  - biometrics (fingerprint)
+
+- MFA
+  - fingerprint
+  - iris
+  - facial recorgnition
+  - authenticator
+  - email
+  - sms
+  - restoration keys
+- KYC
+  - integration with authoritative kyc databases
+  - collecting independent KYC data
+- Require KYC
+- Require OTP
+
+- Auto time-zone
+- Base Scheduler
+
+Some scenarios to think through:
+1. Have you considered  a browser where a user successfully logs in one window. The same user or a different person opens another window and would like to login as a different user. By default should this be permissable?
+
+2. UserX is registered in corpdesk under consumerY
+UserX is later additionally registered under consumerZ
+Depending on SaaS policy, UserX can be allowed to switch Consumer at the device level.
+When UserX loggs in under consumerY, he/she will only access what SaaS profiles for ConsumerY and likewise for consumerZ scenario.
+Assume you are a consultant for a number of companies that use corpdesk.
+You can be registered in multiple companies that you consult for.
+By switching consumer identification at the device level, you can serve multiple companies securely. But one at a time. Unless policy allows one to multiple logging in from different devices. Or allows this within a given browser.
+
+
+---
+
+Use the attachment(22. 4-cd-shell-bootstrap-scnarios.md & 22. 5-cd-shell-bootstrap-extension.md) to discuss the following:
+Now at this stage assume this literature is part of presentation to corpdesk investors who are interested in identifying how they can recover from their investments.
+Assume we are weaponizing some of these session elements, discuss how this can be done as a presentation to investors:
+Some available arsenel:
+- You can meter client usage as part of policy for license payment. 
+  - it can even be possible to track usage of specific features/facilitie/modules/controllers/actions 
+- you can restrict features based on licence policy.
+- Investors can market features that can take advantage of such data.
+  - for example organization can assess employees based on system usage
+- Usage tracking can be used to develop business intelligence and statistics that can have commercial value.
+
+
